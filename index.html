@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reby's Bday Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="scene"></div>
+    <button id="mute" aria-label="Mute (M)" title="Mute (M)">
+      <img class="on" src="assets/img/sound_on.png" alt="" draggable="false">
+      <img class="off" src="assets/img/sound_off.png" alt="" draggable="false">
+    </button>
+  </div>
+  <!-- plain scripts, no modules: the game must work from a double-clicked file -->
+  <script src="codes.enc.js"></script> <!-- only in a build: tools/build.js writes it into dist/ -->
+  <script src="js/logic.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

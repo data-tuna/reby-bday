@@ -1,0 +1,133 @@
+:root { --paper: #f8f1e3; } /* one light beige everywhere; tools/cut_assets.py PAPER matches */
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); }
+body { -webkit-user-select: none; user-select: none; }
+img { -webkit-user-drag: none; pointer-events: none; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px;
+  transform-origin: center; background: var(--paper); overflow: hidden;
+}
+#scene, .scene { position: absolute; inset: 0; }
+.scene { cursor: pointer; }
+
+button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+#mute { position: absolute; top: 12px; right: 16px; z-index: 50; width: 62px; height: 62px; }
+#mute img { width: 100%; height: 100%; object-fit: contain; }
+#mute .off, #mute.muted .on { display: none; }
+#mute.muted .off { display: inline; }
+
+/* back to the map (Ata's arrow turned round) and Restart on the title page */
+.back-btn { position: absolute; top: 18px; left: 20px; z-index: 40; width: 90px; padding: 10px 0; }
+.back-btn img { width: 100%; transform: scaleX(-1); }
+.restart-btn { position: absolute; top: 22px; left: 26px; z-index: 40; display: flex; align-items: flex-end; gap: 2px; }
+.restart-btn img:first-child { height: 64px; }
+.restart-btn img:last-child { height: 42px; margin-bottom: 2px; }
+.back-btn:active, .restart-btn:active { transform: scale(.94); }
+
+.abs { position: absolute; }
+.center-x { left: 50%; transform: translateX(-50%); }
+
+/* title */
+.title-img { top: 230px; width: 760px; }
+.start-img { top: 470px; width: 360px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* talk (Pokemon-style box) */
+.talk-head { position: absolute; left: 50%; top: 40px; width: 300px; height: 380px; transform: translateX(-50%); }
+.talk-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.textbox {
+  position: absolute; left: 60px; right: 60px; bottom: 36px; height: 300px;
+  /* no box: just Ata's handwriting under his head */
+  display: flex; align-items: center; justify-content: center;
+}
+.textbox .line { max-width: 1060px; max-height: 240px; }
+.next-arrow { position: absolute; right: 30px; bottom: 22px; width: 70px; animation: nudge .8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(8px); } }
+
+/* simple full-screen message (instructions, try again, success) */
+.message { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.message img { max-width: 1050px; max-height: 480px; }
+
+/* map */
+.map-img { position: absolute; left: 90px; top: 0; width: 1100px; height: 800px; }
+.reby { position: absolute; height: 125px; transform-origin: bottom center; z-index: 5;
+  /* thicken the thin lines once she is scaled down */
+  filter: drop-shadow(0 0 .6px #181818); }
+.hotspot { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; z-index: 4; }
+.hotspot.done, .hotspot.next { cursor: pointer; }
+.hotspot.locked { cursor: not-allowed; }
+.next-marker { position: absolute; width: 60px; z-index: 6; animation: bob 0.9s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translate(-50%, -100%) rotate(90deg); } 50% { transform: translate(-50%, -80%) rotate(90deg); } }
+.done-star { position: absolute; width: 34px; height: 34px; margin: -17px; z-index: 4; }
+
+/* shared mini-game bits */
+.timerbar { position: absolute; left: 240px; top: 36px; width: 800px; height: 48px; }
+.timerbar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pips { position: absolute; left: 0; right: 0; top: 92px; display: flex; justify-content: center; gap: 14px; }
+.pip { width: 34px; height: 38px; object-fit: contain; }
+
+/* tic-tac-toe */
+.ttt { position: absolute; left: 340px; top: 120px; width: 600px; height: 560px; }
+.ttt-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ttt .cell { position: absolute; display: flex; align-items: center; justify-content: center; }
+.ttt .cell img { height: 110px; filter: drop-shadow(0 0 .7px #181818); animation: pop .2s ease-out; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+/* goose */
+.goose { position: absolute; width: 190px; cursor: crosshair; transition: left .12s, top .12s; }
+.goose img { width: 100%; }
+.goose.hit { animation: squish .25s; }
+@keyframes squish { 50% { transform: scale(1.25, .7); } }
+
+/* sliding puzzle */
+.slide-board { position: absolute; left: 330px; top: 140px; width: 480px; height: 480px; }
+/* a paper-coloured border is just the gap between tiles */
+.tile { position: absolute; box-sizing: border-box; width: 160px; height: 160px; background-origin: border-box; border: 3px solid var(--paper); background-color: #fff; background-image: url(assets/img/town.png); background-size: 480px 480px; cursor: pointer; transition: transform .15s ease-out; }
+.tile.blank { visibility: hidden; }
+.slide-board.solved .tile { border-color: transparent; }
+.slide-board.solved .tile.blank { visibility: visible; }
+.slide-ref { position: absolute; left: 870px; top: 300px; width: 200px; opacity: .6; }
+
+/* fishing */
+.fish-bar { position: absolute; left: 190px; top: 330px; width: 900px; height: 130px; }
+.fish-water { position: absolute; inset: -10px -20px; width: calc(100% + 40px); height: calc(100% + 20px); }
+.fish-box { position: absolute; top: -4px; width: 130px; height: 138px; object-fit: contain; z-index: 2; transition: transform .12s; }
+.fish-box.flash { transform: scale(1.15) rotate(-8deg); }
+.fish-fish { position: absolute; top: 25px; width: 120px; }
+.fish-row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
+.fish-row img { height: 48px; }
+.fish-row .off { opacity: .18; }
+
+/* simon */
+.simon { position: absolute; left: 380px; top: 130px; width: 520px; height: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pad { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: saturate(.7) brightness(1.02); transition: transform .08s, filter .08s; }
+.pad .pad-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pad .pad-icon { position: relative; width: 62%; }
+.pad.lit { filter: saturate(1.4) brightness(1.08); transform: scale(1.08); }
+.simon.locked .pad { cursor: default; }
+
+/* chess */
+.chess { position: absolute; left: 350px; top: 95px; width: 580px; height: 580px; }
+.chess-board { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the grid sits on the drawn board's outer lines (measured from chess_board.png) */
+.chess-grid { position: absolute; left: 2.85%; top: 2.55%; right: 4.3%; bottom: 2.3%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+.sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sq img { position: relative; max-width: 60px; max-height: 62px; }
+.sq .sel-ring { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; max-width: none; max-height: none; transform: translate(-50%, -50%); }
+
+/* unlock */
+.goodjob-big { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -50%); }
+.unlock-col { position: absolute; left: 50%; top: 160px; width: 760px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.unlock-col .label { height: 62px; }
+.unlock-col.many { top: 100px; gap: 14px; } /* stop 6: three codes */
+.code-row { display: flex; align-items: center; gap: 18px; }
+.code { font: 600 38px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; padding: 22px 34px; background: url(assets/img/code_box.png) center / 100% 100% no-repeat; -webkit-user-select: all; user-select: all; cursor: text; }
+.copy-btn { background: url(assets/img/copy_btn.png) center / 100% 100% no-repeat; padding: 8px 22px; height: 76px; }
+.copy-btn img { height: 54px; }
+.copy-btn:active { transform: scale(.96); }
+.game-name { max-width: 660px; max-height: 110px; }
+.steam { height: 80px; }
+
+/* ending */
+.bday-img { position: absolute; left: 50%; top: 380px; width: 820px; transform: translateX(-50%); }
+.bday-head { position: absolute; left: 50%; top: 60px; height: 300px; transform: translateX(-50%); }
