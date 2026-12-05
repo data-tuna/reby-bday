@@ -126,7 +126,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit
 .copy-btn img { height: 54px; }
 .copy-btn:active { transform: scale(.96); }
 .game-name { max-width: 660px; max-height: 110px; }
-.steam { height: 80px; }
+.no-code-note { position: absolute; left: 50%; top: 50%; width: 1000px; transform: translate(-50%, -50%); }
 
 /* ending */
 .bday-img { position: absolute; left: 50%; top: 380px; width: 820px; transform: translateX(-50%); }

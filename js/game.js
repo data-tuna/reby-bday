@@ -236,6 +236,7 @@
   let mapPos = state.done ? STOP_S[state.done - 1] : 0;
   let facing = 1;
 
+  ['reby_stand', 'reby_walk1', 'reby_walk2'].forEach(n => { new Image().src = IMG(n); });
   function mapScene() {
     scene(root => {
       music('map');
@@ -268,7 +269,10 @@
       function draw(moving, ds) {
         const p = L.pointAt(PATH, mapPos);
         if (moving && p.dx) facing = Math.sign(p.dx) * Math.sign(ds) || facing;
-        reby.src = IMG(moving ? (Math.floor(walkT / 0.18) % 2 ? 'reby_walk2' : 'reby_walk1') : 'reby_stand');
+        const sprite = IMG(moving ? (Math.floor(walkT / 0.18) % 2 ? 'reby_walk2' : 'reby_walk1') : 'reby_stand');
+        // only on change: re-setting src every frame restarts a load that hasn't finished
+        // yet, so over the network she never appeared until she moved
+        if (reby.getAttribute('src') !== sprite) reby.src = sprite;
         reby.style.left = p.x + 'px'; reby.style.top = p.y + 'px';
         reby.style.transform = `translate(-50%, -82%) scaleX(${moving ? facing : 1})`;
       }
@@ -353,8 +357,10 @@
     scene(root => {
       const col = el('div', 'unlock-col', root);
       const codes = CODES[i + 1] || [];
-      if (i === 4) { // Phonopolis: no code, it's waiting on Steam
-        img('check_steam', 'steam', col);
+      if (i === 4) { // Phonopolis: no code yet, so Ata's "do you have Steam?" note fills the page
+        img('no_code_yet', 'no-code-note', root);
+        img('arrow', 'next-arrow', root);
+        return onAdvance(root, () => mapScene());
       } else if (codes.length) { // stop 6 has three codes: one row and one Copy button each
         img('giftcode', 'label', col);
         codes.forEach(c => {
