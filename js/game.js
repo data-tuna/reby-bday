@@ -39,7 +39,8 @@
 
   // ---------------------------------------------------------------- layout
   function fit() {
-    const s = Math.min(innerWidth / 1280, innerHeight / 800);
+    const de = document.documentElement; // the visible area, not a zoomed-out layout
+    const s = Math.min(de.clientWidth / 1280, de.clientHeight / 800);
     stage.style.transform = `translate(-50%, -50%) scale(${s})`;
   }
   addEventListener('resize', fit);

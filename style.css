@@ -4,7 +4,9 @@ body { -webkit-user-select: none; user-select: none; }
 img { -webkit-user-drag: none; pointer-events: none; }
 
 #stage {
-  position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px;
+  /* fixed: the unscaled 1280px stage must not widen the page, or Android Chrome zooms the
+     layout out and fit() scales to that wider layout, pushing most of the game off-screen */
+  position: fixed; left: 50%; top: 50%; width: 1280px; height: 800px;
   transform-origin: center; background: var(--paper); overflow: hidden;
 }
 #scene, .scene { position: absolute; inset: 0; }
