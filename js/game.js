@@ -27,11 +27,16 @@
     // The #k= stays in the address bar on purpose: copying the URL into another browser
     // (each phone browser has its own storage) must carry the key along.
     const hashKey = (location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/) || [])[1];
-    const codeKey = hashKey || localStorage.getItem(KEY_STORE);
-    if (!window.GIFT_CODES_ENC || !codeKey) return;
-    L.decryptCodes(window.GIFT_CODES_ENC, codeKey).then(
-      c => { CODES = c; localStorage.setItem(KEY_STORE, codeKey); },
-      () => { if (!hashKey) localStorage.removeItem(KEY_STORE); }); // a stale saved key from an older build
+    const savedKey = localStorage.getItem(KEY_STORE);
+    // try the link's key first, then the saved one (an old link may carry an outdated key)
+    const keys = [...new Set([hashKey, savedKey].filter(Boolean))];
+    if (!window.GIFT_CODES_ENC) return;
+    (function tryKey(i) {
+      if (i >= keys.length) { if (savedKey) localStorage.removeItem(KEY_STORE); return; } // stale saved key from an older build
+      L.decryptCodes(window.GIFT_CODES_ENC, keys[i]).then(
+        c => { CODES = c; localStorage.setItem(KEY_STORE, keys[i]); },
+        () => tryKey(i + 1));
+    })(0);
   }
   loadCodes();
   addEventListener('hashchange', loadCodes); // link pasted into an already-open tab
