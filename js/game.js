@@ -24,15 +24,14 @@
   const KEY_STORE = 'rebysBdayGame.key';
   let CODES = {};
   function loadCodes() {
-    const hashKey = location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/);
-    if (hashKey) {
-      localStorage.setItem(KEY_STORE, hashKey[1]);
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* keep the hash */ }
-    }
-    const codeKey = localStorage.getItem(KEY_STORE);
-    if (window.GIFT_CODES_ENC && codeKey) {
-      L.decryptCodes(window.GIFT_CODES_ENC, codeKey).then(c => { CODES = c; }, () => { CODES = {}; });
-    }
+    // The #k= stays in the address bar on purpose: copying the URL into another browser
+    // (each phone browser has its own storage) must carry the key along.
+    const hashKey = (location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/) || [])[1];
+    const codeKey = hashKey || localStorage.getItem(KEY_STORE);
+    if (!window.GIFT_CODES_ENC || !codeKey) return;
+    L.decryptCodes(window.GIFT_CODES_ENC, codeKey).then(
+      c => { CODES = c; localStorage.setItem(KEY_STORE, codeKey); },
+      () => { if (!hashKey) localStorage.removeItem(KEY_STORE); }); // a stale saved key from an older build
   }
   loadCodes();
   addEventListener('hashchange', loadCodes); // link pasted into an already-open tab
